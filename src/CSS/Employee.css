@@ -1,0 +1,52 @@
+/* Desktop view */
+
+
+.employee-card {
+    width: 100%;
+    min-height: 600px;
+    height: auto;
+    overflow: visible;
+}
+
+.employee-card-body {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Mobile view */
+@media (max-width: 576px) {
+
+    .employee-card {
+        width: 100%;
+        min-height: auto;
+        height: auto;
+        overflow: visible;
+    }
+
+    .employee-card-body {
+        padding: 12px;
+        height: auto;
+        overflow: visible;
+    }
+
+    .employee-card .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .employee-card h4 {
+        font-size: 18px;
+    }
+
+    .employee-card .btn {
+        font-size: 14px;
+    }
+
+    .employee-card .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
