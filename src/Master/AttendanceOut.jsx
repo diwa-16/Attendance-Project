@@ -3,7 +3,9 @@ import API_URL from "../api";
 
 function AttendanceOut() {
     const [showForm, setShowForm] = useState(false)
-    const [getData, SetGetDat] = useState()
+    // const [getData, setgetData] = useState()
+    const [filteremp, setFilterEmp] = useState([])
+    const [filterdept, setFilterdept] = useState([])
     const getCurrentDateTime = () => {
         const now = new Date();
 
@@ -27,6 +29,7 @@ function AttendanceOut() {
     const [empcodedata, SetEmpCodeData] = useState([]);
     const [outdata, SetoutData] = useState([]);
     const [selectedEmpCode, SetSelectedEmpCode] = useState("");
+    
     const [attoutdata, SetOutAttData] = useState({
         ShiftTime: current.time,
         Date: current.date,
@@ -34,10 +37,69 @@ function AttendanceOut() {
         hrs: ""
     });
 
+     const getfiltDept = async (search) => {
+    try {
+        if (search.trim() === "") {
+            await getAttOut();
+            return;
+        }
+
+        const response = await fetch(
+            `${API_URL}/AttendanceOut/DeptOutname?dept_name=${encodeURIComponent(search)}`
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+            SetoutData(result);
+        } else {
+            SetoutData([]);
+        }
+    }
+    catch (error) {
+        console.error("Error:", error);
+    }
+};
+
+   const getfiltemp = async (search) => {
+    try {
+        if (search.trim() === "") {
+            await getAttOut();
+            return;
+        }
+
+        const response = await fetch(
+            `${API_URL}/AttendanceOut/filteremployees?emp_name=${encodeURIComponent(search)}`
+        );
+
+        const result = await response.json();
+
+        if (response.ok) {
+            SetoutData(result);
+        } else {
+            SetoutData([]);
+        }
+    }
+    catch (error) {
+        console.error("Error:", error);
+    }
+};
+
+    useEffect(() => {
+        getfiltemp(filteremp);
+    }, [filteremp],);
+
+    useEffect(() => {
+        getfiltDept(filterdept)
+    }, [filterdept])
+
     const getAttOut = async () => {
         try {
             const response = await fetch(`${API_URL}/AttendanceOut/all`, {
-                method: "GET"
+                method: "GET",
+                headers:{
+                    Authorization:`Bearer ${sessionStorage.getItem("token")}`
+                }
             }
             );
             const result = await response.json();
@@ -151,7 +213,12 @@ function AttendanceOut() {
                                     <div className="d-flex justify-content-between align-items-center">
                                         <h4>Attendance Out</h4>
                                         <button className="btn btn-primary"
-                                            onClick={addbtn}
+                                            onClick={addbtn}  style={{
+                                        height: "38px",
+                                        backgroundColor: "#0e928f",
+                                        borderColor: "#0e928f",
+                                        color: "#fff"
+                                    }}
                                         >
                                             Add
                                         </button>
@@ -163,7 +230,7 @@ function AttendanceOut() {
                                                 type="text"
                                                 className="form-control"
                                                 placeholder="Filter Employee Name"
-                                                // value={filteremp}
+                                                value={filteremp}
                                                 onChange={(e) => setFilterEmp(e.target.value)}
                                             />
                                         </div>
@@ -173,7 +240,7 @@ function AttendanceOut() {
                                                 type="text"
                                                 className="form-control"
                                                 placeholder="Filter Department Name"
-                                                // value={filterdept}
+                                                value={filterdept}
                                                 onChange={(e) => setFilterdept(e.target.value)}
                                             />
                                         </div>
@@ -184,15 +251,17 @@ function AttendanceOut() {
                                         <table className="table table-hover">
                                             <thead>
                                                 <tr>
+                                                    <th>Employee</th>
+                                                    <th>Department</th>
                                                     <th>Emp Code</th>
                                                     <th>Shift</th>
                                                     <th>Shift In</th>
                                                     <th>Shift Out</th>
                                                     <th>Hours</th>
                                                     <th>Extra Hours</th>
-                                                    <th>Attendance Status</th>
-                                                    <th>Attendance Date</th>
-                                                    <th>Attendance Type</th>
+                                                    <th>Status</th>
+                                                    <th>Date</th>
+                                                    <th>Type</th>
                                                     {/* <th>Action</th> */}
                                                 </tr>
                                             </thead>
@@ -207,6 +276,8 @@ function AttendanceOut() {
                                                 ) : (
                                                     outdata.map((emp) => (
                                                         <tr key={emp.attendance_Id}>
+                                                            <td>{emp.employeeName}</td>
+                                                            <td>{emp.department}</td>
                                                             <td>{emp.emp_Code}</td>
                                                             <td>{emp.shift}</td>
                                                             <td>{emp.shiftIn_Time}</td>
@@ -252,12 +323,17 @@ function AttendanceOut() {
 
 
                                         <button className="btn btn-primary mt-3"
-                                            onClick={saveBtn}
+                                            onClick={saveBtn}  style={{
+                                        height: "38px",
+                                        backgroundColor: "#0e928f",
+                                        borderColor: "#0e928f",
+                                        color: "#fff"
+                                    }}
                                         >
                                             Save
                                         </button>
                                         <button className="btn btn-secondary mt-3"
-                                            onClick={backbtn}
+                                            onClick={backbtn} style={{backgroundColor:"#5e5b5a"}}
                                         >
                                             Back
                                         </button>

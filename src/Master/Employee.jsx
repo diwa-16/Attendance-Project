@@ -32,6 +32,7 @@ function Employee() {
     const [filteremp, setFilterEmp] = useState([])
     const [filterdept, setFilterdept] = useState([])
     const [filterdate, setFilterdate] = useState([])
+    
     const getEmployees = async () => {
         try {
             const response = await fetch(
@@ -210,12 +211,12 @@ function Employee() {
 
     const Editbtn = (emp) => {
         console.log(emp);
-        console.log(emp.empCode);
+        console.log(emp.emp_Code);
         setShowForm(true)
         setSelectedEmpId(emp.empId);
         setShowFormData({
             EmployeeName: emp.employeeName,
-            Emp_Code: emp.empCode,
+            emp_Code: emp.emp_Code,
             age: emp.age,
             mobile_no: emp.mobile_no,
             location: emp.location,
@@ -230,6 +231,7 @@ function Employee() {
             Emergency_Contact: emp.emergency_Contact,
             Address: emp.address
         })
+        ;
     }
 
     const DeleteBtn = async (emp) => {
@@ -447,7 +449,7 @@ function Employee() {
                                                 </label>
                                                 <input
                                                     type="text"
-                                                    readOnly
+                                                    // readOnly
                                                     className="form-control"
                                                     placeholder="Enter Employee Code"
                                                     value={formData.emp_Code}
@@ -455,6 +457,7 @@ function Employee() {
                                                 //     ...formData,
                                                 //      emp_Code: e.target.value
                                                 //  })}
+
                                                 />
                                             </div>
 

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 function Sidebar({ isOpen, onClose }) {
+    const role = sessionStorage.getItem("role")?.toUpperCase();
 
     return (
         <div className={`sidebar ${isOpen ? "open" : "closed"}`}>
@@ -16,9 +17,12 @@ function Sidebar({ isOpen, onClose }) {
             </div>
 
             <ul>
+                { role==="ADMIN" && (
                 <li>
                     <Link to="/employee">Employees</Link>
                 </li>
+                )}
+               
 
                 <li>
                     <Link to="/attendance">Attendance In</Link>
@@ -27,6 +31,20 @@ function Sidebar({ isOpen, onClose }) {
                 <li>
                     <Link to="/attendanceout">Attendance Out</Link>
                 </li>
+                <li>
+                    <Link to="/attendancerpt">Attendance Report</Link>
+                </li>
+
+                <button
+                    className="logout-btn"
+                    onClick={() => {
+                        sessionStorage.removeItem("token");
+                        sessionStorage.removeItem("role");
+                        window.location.href = "/";
+                    }}
+                >
+                    Logout
+                </button>
             </ul>
 
         </div>
